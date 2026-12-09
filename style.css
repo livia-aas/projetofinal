@@ -1,61 +1,74 @@
-
 * {
     margin: 0;
     padding: 0;
     box-sizing: border-box;
 }
 
+:root {
+    --vermelho-2: #d33d17;
+    --vermelho: #a51d24;
+    --vermelho-escuro: #741319;
+    --laranja: #e87924;
+    --amarelo: #f2bd36;
+    --fundo: #241719;
+    --branco: #ffffff;
+    --texto: #fff4ed;
+    --cinza: #c5b5b5;
+}
+
 body {
-    background-color: #eeeeee;
-    padding: 15px;
+    background-color: var(--fundo);
+    padding: 20px;
+    color: var(--texto);
+    font-family: 'Poppins', Arial, sans-serif;
 }
 
 .cabecalho-principal {
-    background-color: white;
-    border: 2px solid;
-    border-bottom: none;
+    background-color: var(--vermelho-escuro);
     max-width: 1100px;
     margin: auto;
     padding: 25px;
     text-align: center;
+    border-bottom: 4px solid var(--amarelo);
 }
 
 .titulo-evento {
-    font-size: 55px;
-    font-weight: normal;
-    margin-bottom: 5px;
+    font-family: Georgia, serif;
+    font-size: 48px;
+    font-weight: bold;
+    color: var(--branco);
+    margin-bottom: 20px;
+    letter-spacing: 2px;
 }
 
 .lista-navegacao {
     display: flex;
     justify-content: center;
-    gap: 25px;
+    gap: 20px;
     list-style: none;
+    flex-wrap: wrap;
 }
 
 .lista-navegacao a {
     display: block;
     text-decoration: none;
-    border: 2px solid black;
-    border-radius: 15px;
-    padding: 12px 25px;
-    font-size: 20px;
-    transition: 0.3s;
-    color: black;
+    border-radius: 6px;
+    padding: 10px 20px;
+    font-size: 15px;
+    color: var(--branco);
+    transition: 0.2s;
 }
 
 .lista-navegacao a:hover {
-    background-color: #555;
-    color: white;
+    background-color: var(--amarelo);
+    color: var(--vermelho);
 }
 
 .conteudo-principal {
-    background-color: white;
-    border: 2px solid;
-    border-top: none;
+    background-color: #382629;
     max-width: 1100px;
     margin: auto;
-    padding: 25px;
+    padding: 30px;
 }
 
 .area-mapa {
@@ -66,17 +79,39 @@ body {
 
 .cabecalho-mapa {
     text-align: center;
-    margin: 35px 0 25px;
+    margin: 25px 0;
 }
 
 .cabecalho-mapa h2 {
-    font-size: 35px;
+    font-family: Georgia, serif;
+    font-size: 32px;
     font-weight: normal;
+    color: var(--amarelo);
 }
 
 .instrucao-mapa {
-    font-size: 15px;
-    margin-top: 8px;
+    font-size: 14px;
+    color: var(--cinza);
+    margin-top: 10px;
+}
+
+.indicador-palco {
+    order: 1;
+    width: 75%;
+    margin: 20px auto 30px;
+    padding: 12px;
+    text-align: center;
+    background-color: #f3e5d8;
+    border: none;
+    border-bottom: 4px solid var(--laranja);
+    border-radius: 5px;
+}
+
+.rotulo-palco {
+    font-family: Georgia, serif;
+    font-size: 18px;
+    color: var(--vermelho-escuro);
+    letter-spacing: 3px;
 }
 
 .mapa-assentos {
@@ -84,46 +119,58 @@ body {
     display: flex;
     flex-direction: column;
     align-items: center;
-    gap: 12px;
+    gap: 10px;
+    margin: 15px auto;
     width: 100%;
     overflow-x: auto;
     padding: 10px;
 }
 
 .linha-assentos {
-    display: flex;
+    display: grid;
+    grid-template-columns: 25px repeat(10, 45px);
     align-items: center;
-    justify-content: center;
-    gap: 12px;
+    gap: 8px;
 }
 
-.rotulo-fileira {
-    font-size: 24px;
-    width: 30px;
+.numeracao {
     text-align: center;
+    font-size: 15px;
+    color: var(--vermelho-2);
 }
 
-.assento,
-.mapa-assentos button {
-    width: 55px;
-    height: 55px;
-    border: 2px solid;
-    border-radius: 12px;
-    background-color: white;
+.letra-fileira {
+    display: block;
+    font-size: 18px;
+    text-align: center;
+    color: var(--vermelho-2);
+    font-weight: bold;
+}
+
+.assento {
+    width: 45px;
+    height: 42px;
+    border: 1px solid var(--laranja);
+    border-radius: 7px;
+    background-color: #fff5e8;
     cursor: pointer;
     transition: 0.2s;
 }
 
-.disponivel {
-    background-color: white;
+.assento.disponivel {
+    background-color: #fff5e8;
 }
 
-.selecionado {
-    background-color: #7dbb91;
-    border-color: #398653;
+.assento.disponivel:hover {
+    background-color: var(--amarelo);
 }
 
-.ocupado {
+.assento.selecionado {
+    background-color: #76b88a;
+    border-color: #43875a;
+}
+
+.assento.ocupado {
     background-color: #d98b8b;
     border-color: #b44b4b;
     cursor: not-allowed;
@@ -131,7 +178,7 @@ body {
 
 .legenda-assentos {
     order: 3;
-    margin-top: 25px;
+    margin-top: 20px;
 }
 
 .lista-legenda {
@@ -146,71 +193,63 @@ body {
     display: flex;
     align-items: center;
     gap: 8px;
-    font-size: 15px;
+    font-size: 14px;
 }
 
 .amostra-assento {
-    width: 20px;
-    height: 20px;
+    width: 18px;
+    height: 18px;
     display: inline-block;
     border: 1px solid;
-    border-radius: 5px;
+    border-radius: 4px;
 }
 
 .amostra-assento.disponivel {
-    background-color: white;
+    background-color: #fff5e8;
+    border-color: var(--laranja);
 }
 
 .amostra-assento.selecionado {
-    background-color: #7dbb91;
+    background-color: #76b88a;
 }
 
 .amostra-assento.ocupado {
     background-color: #d98b8b;
 }
 
-.indicador-palco {
-    order: 4;
-    width: 75%;
-    margin: 40px auto;
-    border: 2px solid;
-    border-radius: 18px;
-    padding: 18px;
-    text-align: center;
-}
-
-.rotulo-palco {
-    font-size: 28px;
-}
-
 .painel-resumo {
-    border-top: 2px solid;
+    border-top: 2px solid #eadbd0;
     margin-top: 35px;
     padding-top: 30px;
 }
 
 .painel-resumo h2 {
     text-align: center;
-    font-size: 32px;
+    font-family: Georgia, serif;
+    font-size: 30px;
     font-weight: normal;
+    color: var(--vermelho);
     margin-bottom: 25px;
 }
 
 .bloco-info {
-    border: 1px solid;
-    border-radius: 12px;
+    border: 1px solid #eadbd0;
+    border-radius: 8px;
     padding: 20px;
     margin-bottom: 20px;
+    background-color: #fffaf6;
 }
 
 .bloco-info h3 {
-    font-size: 21px;
+    font-family: Georgia, serif;
+    font-size: 20px;
+    color: var(--vermelho);
     margin-bottom: 15px;
 }
 
 .mensagem-vazia {
-    color: #777;
-    font-size: 15px;
+    color: var(--cinza);
+    font-size: 14px;
 }
 
 .lista-assentos-selecionados {
@@ -221,10 +260,11 @@ body {
 }
 
 .lista-assentos-selecionados li {
-    background-color: #eeeeee;
-    border: 1px solid;
-    border-radius: 8px;
+    background-color: #f8e5d5;
+    border: 1px solid #e9b78f;
+    border-radius: 6px;
     padding: 8px 15px;
+    color: var(--vermelho-escuro);
 }
 
 .totais-reserva {
@@ -235,13 +275,14 @@ body {
     display: flex;
     justify-content: space-between;
     padding: 15px;
-    border-bottom: 1px solid;
-    font-size: 17px;
+    border-bottom: 1px solid #eadbd0;
+    font-size: 16px;
 }
 
 .destaque-total {
-    font-size: 22px;
+    font-size: 21px;
     font-weight: bold;
+    color: var(--vermelho);
 }
 
 .acoes-reserva {
@@ -253,31 +294,31 @@ body {
 
 .botao-primario,
 .botao-secundario {
-    border: 2px solid;
-    border-radius: 12px;
+    border: none;
+    border-radius: 6px;
     padding: 13px 25px;
     font-family: inherit;
-    font-size: 16px;
+    font-size: 15px;
     cursor: pointer;
-    transition: 0.3s;
+    transition: 0.2s;
 }
 
 .botao-primario {
-    background-color: #555;
+    background-color: var(--vermelho);
     color: white;
 }
 
-.botao-secundario {
-    background-color: white;
-    color: #555;
+.botao-primario:hover:not(:disabled) {
+    background-color: var(--vermelho-escuro);
 }
 
-.botao-primario:hover:not(:disabled) {
-    background-color: #333;
+.botao-secundario {
+    background-color: var(--amarelo);
+    color: #302727;
 }
 
 .botao-secundario:hover:not(:disabled) {
-    background-color: #eeeeee;
+    background-color: #e5a916;
 }
 
 button:disabled {
@@ -288,21 +329,22 @@ button:disabled {
 .feedback-reserva {
     text-align: center;
     margin-top: 20px;
-    font-size: 16px;
+    font-size: 15px;
+    color: var(--vermelho);
 }
 
 .rodape-principal {
     max-width: 1100px;
     margin: auto;
-    background-color: white;
-    border: 2px solid;
-    border-top: none;
+    background-color: var(--vermelho-escuro);
     text-align: center;
     padding: 20px;
-    font-size: 15px;
+    font-size: 14px;
+    color: white;
+    border-top: 4px solid var(--amarelo);
 }
 
-@media (max-width: 700px) {
+@media (max-width: 750px) {
 
     body {
         padding: 5px;
@@ -314,125 +356,56 @@ button:disabled {
     }
 
     .titulo-evento {
-        font-size: 40px;
+        font-size: 38px;
     }
 
     .lista-navegacao {
-        gap: 10px;
+        gap: 8px;
     }
 
     .lista-navegacao a {
-        font-size: 14px;
+        font-size: 13px;
         padding: 10px;
     }
 
     .cabecalho-mapa h2 {
-        font-size: 27px;
+        font-size: 26px;
+    }
+
+    .indicador-palco {
+        width: 90%;
     }
 
     .mapa-assentos {
         align-items: flex-start;
+        overflow-x: auto;
     }
 
     .linha-assentos {
-        gap: 6px;
+        grid-template-columns: 22px repeat(10, 32px);
+        gap: 5px;
     }
 
-    .assento,
-    .mapa-assentos button {
-        width: 35px;
-        height: 38px;
+    .assento {
+        width: 32px;
+        height: 32px;
+        border-radius: 5px;
+    }
+
+    .numeracao {
+        font-size: 12px;
+    }
+
+    .letra-fileira {
+        font-size: 15px;
     }
 
     .acoes-reserva {
         flex-direction: column;
     }
 
-    .indicador-palco {
-        width: 90%;
-    }
-}
-
-.mapa-assentos {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 12px;
-    margin: 20px auto;
-    width: 100%;
-}
-
-.linha-assentos {
-    display: grid;
-    grid-template-columns: 35px repeat(10, 60px);
-    align-items: center;
-    gap: 12px;
-}
-
-.numeracao {
-    text-align: center;
-    font-size: 23px;
-}
-
-.letra-fileira {
-    font-size: 25px;
-    text-align: center;
-}
-
-.assento {
-    width: 60px;
-    height: 55px;
-    border: 2px solid #555;
-    border-radius: 12px;
-    background-color: white;
-    cursor: pointer;
-    transition: 0.2s;
-}
-
-.assento.disponivel {
-    background-color: white;
-}
-
-.assento.selecionado {
-    background-color: #7dbb91;
-    border-color: #398653;
-}
-
-.assento.ocupado {
-    background-color: #d98b8b;
-    border-color: #b44b4b;
-    cursor: not-allowed;
-}
-
-.assento.disponivel:hover {
-    background-color: #eeeeee;
-    transform: scale(1.05);
-}
-
-@media (max-width: 750px) {
-
-    .mapa-assentos {
-        overflow-x: auto;
-        align-items: flex-start;
-        padding: 10px;
-    }
-
-    .linha-assentos {
-        grid-template-columns: 25px repeat(10, 38px);
-        gap: 6px;
-    }
-
-    .assento {
-        width: 38px;
-        height: 38px;
-        border-radius: 8px;
-    }
-
-    .numeracao {
-        font-size: 16px;
-    }
-
-    .letra-fileira {
-        font-size: 18px;
+    .botao-primario,
+    .botao-secundario {
+        width: 100%;
     }
 }
